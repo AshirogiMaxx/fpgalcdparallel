@@ -1,0 +1,5 @@
+verilog work "C:\Users\Ruben Ponce\OneDrive\Documents\fpgalcdparallel\scripts\..\lcd_ili9341\rtl\ili9341_bus.v"
+verilog work "C:\Users\Ruben Ponce\OneDrive\Documents\fpgalcdparallel\scripts\..\lcd_ili9341\rtl\ili9341_init_rom.v"
+verilog work "C:\Users\Ruben Ponce\OneDrive\Documents\fpgalcdparallel\scripts\..\lcd_ili9341\rtl\pattern_gen.v"
+verilog work "C:\Users\Ruben Ponce\OneDrive\Documents\fpgalcdparallel\scripts\..\lcd_ili9341\rtl\ili9341_controller.v"
+verilog work "C:\Users\Ruben Ponce\OneDrive\Documents\fpgalcdparallel\scripts\..\lcd_ili9341\rtl\elbert_v2_lcd_top.v"

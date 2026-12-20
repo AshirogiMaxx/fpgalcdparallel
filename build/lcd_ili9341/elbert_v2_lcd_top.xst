@@ -1,0 +1,9 @@
+run
+-ifn elbert_v2_lcd_top.prj
+-ifmt mixed
+-ofn elbert_v2_lcd_top
+-ofmt NGC
+-p xc3s50a-4-tq144
+-top elbert_v2_lcd_top
+-opt_mode Speed
+-opt_level 1

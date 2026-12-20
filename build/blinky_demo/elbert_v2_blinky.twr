@@ -1,0 +1,526 @@
+--------------------------------------------------------------------------------
+Release 14.7 Trace  (nt64)
+Copyright (c) 1995-2013 Xilinx, Inc.  All rights reserved.
+
+C:\Xilinx\14.7\ISE_DS\ISE\bin\nt64\unwrapped\trce.exe -v 3 -s 4 -n 3 -fastpaths
+-xml elbert_v2_blinky.twx elbert_v2_blinky.ncd -o elbert_v2_blinky.twr
+elbert_v2_blinky.pcf
+
+Design file:              elbert_v2_blinky.ncd
+Physical constraint file: elbert_v2_blinky.pcf
+Device,package,speed:     xc3s50a,tq144,-4 (PRODUCTION 1.42 2013-10-13)
+Report level:             verbose report
+
+Environment Variable      Effect 
+--------------------      ------ 
+NONE                      No environment variables were set
+--------------------------------------------------------------------------------
+
+INFO:Timing:3412 - To improve timing, see the Timing Closure User Guide (UG612).
+INFO:Timing:2752 - To get complete path coverage, use the unconstrained paths 
+   option. All paths that are not constrained will be reported in the 
+   unconstrained paths section(s) of the report.
+INFO:Timing:3339 - The clock-to-out numbers in this timing report are based on 
+   a 50 Ohm transmission line loading model.  For the details of this model, 
+   and for more information on accounting for different loading conditions, 
+   please see the device datasheet.
+INFO:Timing:3390 - This architecture does not support a default System Jitter 
+   value, please add SYSTEM_JITTER constraint to the UCF to modify the Clock 
+   Uncertainty calculation.
+INFO:Timing:3389 - This architecture does not support 'Discrete Jitter' and 
+   'Phase Error' calculations, these terms will be zero in the Clock 
+   Uncertainty calculation.  Please make appropriate modification to 
+   SYSTEM_JITTER to account for the unsupported Discrete Jitter and Phase 
+   Error.
+
+================================================================================
+Timing constraint: TS_clk_12m = PERIOD TIMEGRP "clk_12m" 12 MHz HIGH 50%;
+For more information, see Period Analysis in the Timing Closure User Guide (UG612).
+
+ 1072 paths analyzed, 128 endpoints analyzed, 0 failing endpoints
+ 0 timing errors detected. (0 setup errors, 0 hold errors, 0 component switching limit errors)
+ Minimum period is   7.205ns.
+--------------------------------------------------------------------------------
+
+Paths for end point div_cnt_20 (SLICE_X5Y30.SR), 24 paths
+--------------------------------------------------------------------------------
+Slack (setup path):     76.128ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               div_cnt_7 (FF)
+  Destination:          div_cnt_20 (FF)
+  Requirement:          83.333ns
+  Data Path Delay:      7.230ns (Levels of Logic = 4)
+  Clock Path Skew:      0.025ns (0.078 - 0.053)
+  Source Clock:         clk_12m_BUFGP rising at 0.000ns
+  Destination Clock:    clk_12m_BUFGP rising at 83.333ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: div_cnt_7 to div_cnt_20
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X5Y23.YQ       Tcko                  0.580   div_cnt<6>
+                                                       div_cnt_7
+    SLICE_X7Y25.G3       net (fanout=2)        1.184   div_cnt<7>
+    SLICE_X7Y25.COUT     Topcyg                1.178   led_cnt_cmp_eq0000_wg_cy<1>
+                                                       led_cnt_cmp_eq0000_wg_lut<1>
+                                                       led_cnt_cmp_eq0000_wg_cy<1>
+    SLICE_X7Y26.CIN      net (fanout=1)        0.000   led_cnt_cmp_eq0000_wg_cy<1>
+    SLICE_X7Y26.COUT     Tbyp                  0.130   led_cnt_cmp_eq0000_wg_cy<3>
+                                                       led_cnt_cmp_eq0000_wg_cy<2>
+                                                       led_cnt_cmp_eq0000_wg_cy<3>
+    SLICE_X7Y27.CIN      net (fanout=1)        0.000   led_cnt_cmp_eq0000_wg_cy<3>
+    SLICE_X7Y27.COUT     Tbyp                  0.130   led_cnt_cmp_eq0000
+                                                       led_cnt_cmp_eq0000_wg_cy<4>
+                                                       led_cnt_cmp_eq0000_wg_cy<5>
+    SLICE_X6Y18.G2       net (fanout=5)        1.039   led_cnt_cmp_eq0000
+    SLICE_X6Y18.Y        Tilo                  0.707   div_cnt_or0000
+                                                       div_cnt_or00001
+    SLICE_X5Y30.SR       net (fanout=12)       1.415   div_cnt_or0000
+    SLICE_X5Y30.CLK      Tsrck                 0.867   div_cnt<20>
+                                                       div_cnt_20
+    -------------------------------------------------  ---------------------------
+    Total                                      7.230ns (3.592ns logic, 3.638ns route)
+                                                       (49.7% logic, 50.3% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     76.226ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               div_cnt_1 (FF)
+  Destination:          div_cnt_20 (FF)
+  Requirement:          83.333ns
+  Data Path Delay:      7.151ns (Levels of Logic = 3)
+  Clock Path Skew:      0.044ns (0.078 - 0.034)
+  Source Clock:         clk_12m_BUFGP rising at 0.000ns
+  Destination Clock:    clk_12m_BUFGP rising at 83.333ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: div_cnt_1 to div_cnt_20
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X5Y20.YQ       Tcko                  0.580   div_cnt<0>
+                                                       div_cnt_1
+    SLICE_X7Y26.G3       net (fanout=2)        1.235   div_cnt<1>
+    SLICE_X7Y26.COUT     Topcyg                1.178   led_cnt_cmp_eq0000_wg_cy<3>
+                                                       led_cnt_cmp_eq0000_wg_lut<3>
+                                                       led_cnt_cmp_eq0000_wg_cy<3>
+    SLICE_X7Y27.CIN      net (fanout=1)        0.000   led_cnt_cmp_eq0000_wg_cy<3>
+    SLICE_X7Y27.COUT     Tbyp                  0.130   led_cnt_cmp_eq0000
+                                                       led_cnt_cmp_eq0000_wg_cy<4>
+                                                       led_cnt_cmp_eq0000_wg_cy<5>
+    SLICE_X6Y18.G2       net (fanout=5)        1.039   led_cnt_cmp_eq0000
+    SLICE_X6Y18.Y        Tilo                  0.707   div_cnt_or0000
+                                                       div_cnt_or00001
+    SLICE_X5Y30.SR       net (fanout=12)       1.415   div_cnt_or0000
+    SLICE_X5Y30.CLK      Tsrck                 0.867   div_cnt<20>
+                                                       div_cnt_20
+    -------------------------------------------------  ---------------------------
+    Total                                      7.151ns (3.462ns logic, 3.689ns route)
+                                                       (48.4% logic, 51.6% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     76.252ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               div_cnt_21 (FF)
+  Destination:          div_cnt_20 (FF)
+  Requirement:          83.333ns
+  Data Path Delay:      7.081ns (Levels of Logic = 2)
+  Clock Path Skew:      0.000ns
+  Source Clock:         clk_12m_BUFGP rising at 0.000ns
+  Destination Clock:    clk_12m_BUFGP rising at 83.333ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: div_cnt_21 to div_cnt_20
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X5Y30.YQ       Tcko                  0.580   div_cnt<20>
+                                                       div_cnt_21
+    SLICE_X7Y27.G1       net (fanout=2)        1.295   div_cnt<21>
+    SLICE_X7Y27.COUT     Topcyg                1.178   led_cnt_cmp_eq0000
+                                                       led_cnt_cmp_eq0000_wg_lut<5>
+                                                       led_cnt_cmp_eq0000_wg_cy<5>
+    SLICE_X6Y18.G2       net (fanout=5)        1.039   led_cnt_cmp_eq0000
+    SLICE_X6Y18.Y        Tilo                  0.707   div_cnt_or0000
+                                                       div_cnt_or00001
+    SLICE_X5Y30.SR       net (fanout=12)       1.415   div_cnt_or0000
+    SLICE_X5Y30.CLK      Tsrck                 0.867   div_cnt<20>
+                                                       div_cnt_20
+    -------------------------------------------------  ---------------------------
+    Total                                      7.081ns (3.332ns logic, 3.749ns route)
+                                                       (47.1% logic, 52.9% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point div_cnt_21 (SLICE_X5Y30.SR), 24 paths
+--------------------------------------------------------------------------------
+Slack (setup path):     76.128ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               div_cnt_7 (FF)
+  Destination:          div_cnt_21 (FF)
+  Requirement:          83.333ns
+  Data Path Delay:      7.230ns (Levels of Logic = 4)
+  Clock Path Skew:      0.025ns (0.078 - 0.053)
+  Source Clock:         clk_12m_BUFGP rising at 0.000ns
+  Destination Clock:    clk_12m_BUFGP rising at 83.333ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: div_cnt_7 to div_cnt_21
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X5Y23.YQ       Tcko                  0.580   div_cnt<6>
+                                                       div_cnt_7
+    SLICE_X7Y25.G3       net (fanout=2)        1.184   div_cnt<7>
+    SLICE_X7Y25.COUT     Topcyg                1.178   led_cnt_cmp_eq0000_wg_cy<1>
+                                                       led_cnt_cmp_eq0000_wg_lut<1>
+                                                       led_cnt_cmp_eq0000_wg_cy<1>
+    SLICE_X7Y26.CIN      net (fanout=1)        0.000   led_cnt_cmp_eq0000_wg_cy<1>
+    SLICE_X7Y26.COUT     Tbyp                  0.130   led_cnt_cmp_eq0000_wg_cy<3>
+                                                       led_cnt_cmp_eq0000_wg_cy<2>
+                                                       led_cnt_cmp_eq0000_wg_cy<3>
+    SLICE_X7Y27.CIN      net (fanout=1)        0.000   led_cnt_cmp_eq0000_wg_cy<3>
+    SLICE_X7Y27.COUT     Tbyp                  0.130   led_cnt_cmp_eq0000
+                                                       led_cnt_cmp_eq0000_wg_cy<4>
+                                                       led_cnt_cmp_eq0000_wg_cy<5>
+    SLICE_X6Y18.G2       net (fanout=5)        1.039   led_cnt_cmp_eq0000
+    SLICE_X6Y18.Y        Tilo                  0.707   div_cnt_or0000
+                                                       div_cnt_or00001
+    SLICE_X5Y30.SR       net (fanout=12)       1.415   div_cnt_or0000
+    SLICE_X5Y30.CLK      Tsrck                 0.867   div_cnt<20>
+                                                       div_cnt_21
+    -------------------------------------------------  ---------------------------
+    Total                                      7.230ns (3.592ns logic, 3.638ns route)
+                                                       (49.7% logic, 50.3% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     76.226ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               div_cnt_1 (FF)
+  Destination:          div_cnt_21 (FF)
+  Requirement:          83.333ns
+  Data Path Delay:      7.151ns (Levels of Logic = 3)
+  Clock Path Skew:      0.044ns (0.078 - 0.034)
+  Source Clock:         clk_12m_BUFGP rising at 0.000ns
+  Destination Clock:    clk_12m_BUFGP rising at 83.333ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: div_cnt_1 to div_cnt_21
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X5Y20.YQ       Tcko                  0.580   div_cnt<0>
+                                                       div_cnt_1
+    SLICE_X7Y26.G3       net (fanout=2)        1.235   div_cnt<1>
+    SLICE_X7Y26.COUT     Topcyg                1.178   led_cnt_cmp_eq0000_wg_cy<3>
+                                                       led_cnt_cmp_eq0000_wg_lut<3>
+                                                       led_cnt_cmp_eq0000_wg_cy<3>
+    SLICE_X7Y27.CIN      net (fanout=1)        0.000   led_cnt_cmp_eq0000_wg_cy<3>
+    SLICE_X7Y27.COUT     Tbyp                  0.130   led_cnt_cmp_eq0000
+                                                       led_cnt_cmp_eq0000_wg_cy<4>
+                                                       led_cnt_cmp_eq0000_wg_cy<5>
+    SLICE_X6Y18.G2       net (fanout=5)        1.039   led_cnt_cmp_eq0000
+    SLICE_X6Y18.Y        Tilo                  0.707   div_cnt_or0000
+                                                       div_cnt_or00001
+    SLICE_X5Y30.SR       net (fanout=12)       1.415   div_cnt_or0000
+    SLICE_X5Y30.CLK      Tsrck                 0.867   div_cnt<20>
+                                                       div_cnt_21
+    -------------------------------------------------  ---------------------------
+    Total                                      7.151ns (3.462ns logic, 3.689ns route)
+                                                       (48.4% logic, 51.6% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     76.252ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               div_cnt_21 (FF)
+  Destination:          div_cnt_21 (FF)
+  Requirement:          83.333ns
+  Data Path Delay:      7.081ns (Levels of Logic = 2)
+  Clock Path Skew:      0.000ns
+  Source Clock:         clk_12m_BUFGP rising at 0.000ns
+  Destination Clock:    clk_12m_BUFGP rising at 83.333ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: div_cnt_21 to div_cnt_21
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X5Y30.YQ       Tcko                  0.580   div_cnt<20>
+                                                       div_cnt_21
+    SLICE_X7Y27.G1       net (fanout=2)        1.295   div_cnt<21>
+    SLICE_X7Y27.COUT     Topcyg                1.178   led_cnt_cmp_eq0000
+                                                       led_cnt_cmp_eq0000_wg_lut<5>
+                                                       led_cnt_cmp_eq0000_wg_cy<5>
+    SLICE_X6Y18.G2       net (fanout=5)        1.039   led_cnt_cmp_eq0000
+    SLICE_X6Y18.Y        Tilo                  0.707   div_cnt_or0000
+                                                       div_cnt_or00001
+    SLICE_X5Y30.SR       net (fanout=12)       1.415   div_cnt_or0000
+    SLICE_X5Y30.CLK      Tsrck                 0.867   div_cnt<20>
+                                                       div_cnt_21
+    -------------------------------------------------  ---------------------------
+    Total                                      7.081ns (3.332ns logic, 3.749ns route)
+                                                       (47.1% logic, 52.9% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point div_cnt_22 (SLICE_X5Y31.SR), 24 paths
+--------------------------------------------------------------------------------
+Slack (setup path):     76.128ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               div_cnt_7 (FF)
+  Destination:          div_cnt_22 (FF)
+  Requirement:          83.333ns
+  Data Path Delay:      7.230ns (Levels of Logic = 4)
+  Clock Path Skew:      0.025ns (0.078 - 0.053)
+  Source Clock:         clk_12m_BUFGP rising at 0.000ns
+  Destination Clock:    clk_12m_BUFGP rising at 83.333ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: div_cnt_7 to div_cnt_22
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X5Y23.YQ       Tcko                  0.580   div_cnt<6>
+                                                       div_cnt_7
+    SLICE_X7Y25.G3       net (fanout=2)        1.184   div_cnt<7>
+    SLICE_X7Y25.COUT     Topcyg                1.178   led_cnt_cmp_eq0000_wg_cy<1>
+                                                       led_cnt_cmp_eq0000_wg_lut<1>
+                                                       led_cnt_cmp_eq0000_wg_cy<1>
+    SLICE_X7Y26.CIN      net (fanout=1)        0.000   led_cnt_cmp_eq0000_wg_cy<1>
+    SLICE_X7Y26.COUT     Tbyp                  0.130   led_cnt_cmp_eq0000_wg_cy<3>
+                                                       led_cnt_cmp_eq0000_wg_cy<2>
+                                                       led_cnt_cmp_eq0000_wg_cy<3>
+    SLICE_X7Y27.CIN      net (fanout=1)        0.000   led_cnt_cmp_eq0000_wg_cy<3>
+    SLICE_X7Y27.COUT     Tbyp                  0.130   led_cnt_cmp_eq0000
+                                                       led_cnt_cmp_eq0000_wg_cy<4>
+                                                       led_cnt_cmp_eq0000_wg_cy<5>
+    SLICE_X6Y18.G2       net (fanout=5)        1.039   led_cnt_cmp_eq0000
+    SLICE_X6Y18.Y        Tilo                  0.707   div_cnt_or0000
+                                                       div_cnt_or00001
+    SLICE_X5Y31.SR       net (fanout=12)       1.415   div_cnt_or0000
+    SLICE_X5Y31.CLK      Tsrck                 0.867   div_cnt<22>
+                                                       div_cnt_22
+    -------------------------------------------------  ---------------------------
+    Total                                      7.230ns (3.592ns logic, 3.638ns route)
+                                                       (49.7% logic, 50.3% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     76.226ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               div_cnt_1 (FF)
+  Destination:          div_cnt_22 (FF)
+  Requirement:          83.333ns
+  Data Path Delay:      7.151ns (Levels of Logic = 3)
+  Clock Path Skew:      0.044ns (0.078 - 0.034)
+  Source Clock:         clk_12m_BUFGP rising at 0.000ns
+  Destination Clock:    clk_12m_BUFGP rising at 83.333ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: div_cnt_1 to div_cnt_22
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X5Y20.YQ       Tcko                  0.580   div_cnt<0>
+                                                       div_cnt_1
+    SLICE_X7Y26.G3       net (fanout=2)        1.235   div_cnt<1>
+    SLICE_X7Y26.COUT     Topcyg                1.178   led_cnt_cmp_eq0000_wg_cy<3>
+                                                       led_cnt_cmp_eq0000_wg_lut<3>
+                                                       led_cnt_cmp_eq0000_wg_cy<3>
+    SLICE_X7Y27.CIN      net (fanout=1)        0.000   led_cnt_cmp_eq0000_wg_cy<3>
+    SLICE_X7Y27.COUT     Tbyp                  0.130   led_cnt_cmp_eq0000
+                                                       led_cnt_cmp_eq0000_wg_cy<4>
+                                                       led_cnt_cmp_eq0000_wg_cy<5>
+    SLICE_X6Y18.G2       net (fanout=5)        1.039   led_cnt_cmp_eq0000
+    SLICE_X6Y18.Y        Tilo                  0.707   div_cnt_or0000
+                                                       div_cnt_or00001
+    SLICE_X5Y31.SR       net (fanout=12)       1.415   div_cnt_or0000
+    SLICE_X5Y31.CLK      Tsrck                 0.867   div_cnt<22>
+                                                       div_cnt_22
+    -------------------------------------------------  ---------------------------
+    Total                                      7.151ns (3.462ns logic, 3.689ns route)
+                                                       (48.4% logic, 51.6% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     76.238ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               div_cnt_21 (FF)
+  Destination:          div_cnt_22 (FF)
+  Requirement:          83.333ns
+  Data Path Delay:      7.081ns (Levels of Logic = 2)
+  Clock Path Skew:      -0.014ns (0.078 - 0.092)
+  Source Clock:         clk_12m_BUFGP rising at 0.000ns
+  Destination Clock:    clk_12m_BUFGP rising at 83.333ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: div_cnt_21 to div_cnt_22
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X5Y30.YQ       Tcko                  0.580   div_cnt<20>
+                                                       div_cnt_21
+    SLICE_X7Y27.G1       net (fanout=2)        1.295   div_cnt<21>
+    SLICE_X7Y27.COUT     Topcyg                1.178   led_cnt_cmp_eq0000
+                                                       led_cnt_cmp_eq0000_wg_lut<5>
+                                                       led_cnt_cmp_eq0000_wg_cy<5>
+    SLICE_X6Y18.G2       net (fanout=5)        1.039   led_cnt_cmp_eq0000
+    SLICE_X6Y18.Y        Tilo                  0.707   div_cnt_or0000
+                                                       div_cnt_or00001
+    SLICE_X5Y31.SR       net (fanout=12)       1.415   div_cnt_or0000
+    SLICE_X5Y31.CLK      Tsrck                 0.867   div_cnt<22>
+                                                       div_cnt_22
+    -------------------------------------------------  ---------------------------
+    Total                                      7.081ns (3.332ns logic, 3.749ns route)
+                                                       (47.1% logic, 52.9% route)
+
+--------------------------------------------------------------------------------
+
+Hold Paths: TS_clk_12m = PERIOD TIMEGRP "clk_12m" 12 MHz HIGH 50%;
+--------------------------------------------------------------------------------
+
+Paths for end point led_6 (SLICE_X13Y1.G4), 1 path
+--------------------------------------------------------------------------------
+Slack (hold path):      1.214ns (requirement - (clock path skew + uncertainty - data path))
+  Source:               led_cnt_6 (FF)
+  Destination:          led_6 (FF)
+  Requirement:          0.000ns
+  Data Path Delay:      1.239ns (Levels of Logic = 1)
+  Clock Path Skew:      0.025ns (0.268 - 0.243)
+  Source Clock:         clk_12m_BUFGP rising at 83.333ns
+  Destination Clock:    clk_12m_BUFGP rising at 83.333ns
+  Clock Uncertainty:    0.000ns
+
+  Minimum Data Path: led_cnt_6 to led_6
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X15Y3.XQ       Tcko                  0.473   led_cnt<6>
+                                                       led_cnt_6
+    SLICE_X13Y1.G4       net (fanout=2)        0.296   led_cnt<6>
+    SLICE_X13Y1.CLK      Tckg        (-Th)    -0.470   led_6
+                                                       led_mux0000<6>1
+                                                       led_6
+    -------------------------------------------------  ---------------------------
+    Total                                      1.239ns (0.943ns logic, 0.296ns route)
+                                                       (76.1% logic, 23.9% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point led_3 (SLICE_X13Y0.F4), 1 path
+--------------------------------------------------------------------------------
+Slack (hold path):      1.265ns (requirement - (clock path skew + uncertainty - data path))
+  Source:               led_cnt_3 (FF)
+  Destination:          led_3 (FF)
+  Requirement:          0.000ns
+  Data Path Delay:      1.284ns (Levels of Logic = 1)
+  Clock Path Skew:      0.019ns (0.268 - 0.249)
+  Source Clock:         clk_12m_BUFGP rising at 83.333ns
+  Destination Clock:    clk_12m_BUFGP rising at 83.333ns
+  Clock Uncertainty:    0.000ns
+
+  Minimum Data Path: led_cnt_3 to led_3
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X15Y1.YQ       Tcko                  0.464   led_cnt<2>
+                                                       led_cnt_3
+    SLICE_X13Y0.F4       net (fanout=2)        0.354   led_cnt<3>
+    SLICE_X13Y0.CLK      Tckf        (-Th)    -0.466   led_3
+                                                       led_mux0000<3>1
+                                                       led_3
+    -------------------------------------------------  ---------------------------
+    Total                                      1.284ns (0.930ns logic, 0.354ns route)
+                                                       (72.4% logic, 27.6% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point led_4 (SLICE_X14Y1.G2), 1 path
+--------------------------------------------------------------------------------
+Slack (hold path):      1.313ns (requirement - (clock path skew + uncertainty - data path))
+  Source:               led_cnt_4 (FF)
+  Destination:          led_4 (FF)
+  Requirement:          0.000ns
+  Data Path Delay:      1.329ns (Levels of Logic = 1)
+  Clock Path Skew:      0.016ns (0.063 - 0.047)
+  Source Clock:         clk_12m_BUFGP rising at 83.333ns
+  Destination Clock:    clk_12m_BUFGP rising at 83.333ns
+  Clock Uncertainty:    0.000ns
+
+  Minimum Data Path: led_cnt_4 to led_4
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X15Y2.XQ       Tcko                  0.473   led_cnt<4>
+                                                       led_cnt_4
+    SLICE_X14Y1.G2       net (fanout=2)        0.339   led_cnt<4>
+    SLICE_X14Y1.CLK      Tckg        (-Th)    -0.517   led_5
+                                                       led_mux0000<4>1
+                                                       led_4
+    -------------------------------------------------  ---------------------------
+    Total                                      1.329ns (0.990ns logic, 0.339ns route)
+                                                       (74.5% logic, 25.5% route)
+
+--------------------------------------------------------------------------------
+
+Component Switching Limit Checks: TS_clk_12m = PERIOD TIMEGRP "clk_12m" 12 MHz HIGH 50%;
+--------------------------------------------------------------------------------
+Slack: 81.319ns (period - (min low pulse limit / (low pulse / period)))
+  Period: 83.333ns
+  Low pulse: 41.666ns
+  Low pulse limit: 1.007ns (Twpl)
+  Physical resource: rst_sync<1>/CLK
+  Logical resource: Mshreg_rst_sync_1/SRL16E/WS
+  Location pin: SLICE_X22Y6.CLK
+  Clock network: clk_12m_BUFGP
+--------------------------------------------------------------------------------
+Slack: 81.319ns (period - (min high pulse limit / (high pulse / period)))
+  Period: 83.333ns
+  High pulse: 41.666ns
+  High pulse limit: 1.007ns (Twph)
+  Physical resource: rst_sync<1>/CLK
+  Logical resource: Mshreg_rst_sync_1/SRL16E/WS
+  Location pin: SLICE_X22Y6.CLK
+  Clock network: clk_12m_BUFGP
+--------------------------------------------------------------------------------
+Slack: 81.319ns (period - min period limit)
+  Period: 83.333ns
+  Min period limit: 2.014ns (496.524MHz) (Tcp)
+  Physical resource: rst_sync<1>/CLK
+  Logical resource: Mshreg_rst_sync_1/SRL16E/WS
+  Location pin: SLICE_X22Y6.CLK
+  Clock network: clk_12m_BUFGP
+--------------------------------------------------------------------------------
+
+
+All constraints were met.
+
+
+Data Sheet report:
+-----------------
+All values displayed in nanoseconds (ns)
+
+Clock to Setup on destination clock clk_12m
+---------------+---------+---------+---------+---------+
+               | Src:Rise| Src:Fall| Src:Rise| Src:Fall|
+Source Clock   |Dest:Rise|Dest:Rise|Dest:Fall|Dest:Fall|
+---------------+---------+---------+---------+---------+
+clk_12m        |    7.205|         |         |         |
+---------------+---------+---------+---------+---------+
+
+
+Timing summary:
+---------------
+
+Timing errors: 0  Score: 0  (Setup/Max: 0, Hold: 0)
+
+Constraints cover 1072 paths, 0 nets, and 128 connections
+
+Design statistics:
+   Minimum period:   7.205ns{1}   (Maximum frequency: 138.793MHz)
+
+
+------------------------------------Footnotes-----------------------------------
+1)  The minimum period statistic assumes all single cycle delays.
+
+Analysis completed Wed Dec 16 21:58:49 2026 
+--------------------------------------------------------------------------------
+
+Trace Settings:
+-------------------------
+Trace Settings 
+
+Peak Memory Usage: 4550 MB
+
+
+

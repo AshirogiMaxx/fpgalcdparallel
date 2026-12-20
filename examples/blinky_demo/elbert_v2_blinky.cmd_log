@@ -1,0 +1,1 @@
+xst -intstyle ise -ifn "C:/Users/Ruben Ponce/OneDrive/Documents/fpgalcdparallel/examples/blinky_demo/elbert_v2_blinky.xst" -ofn "C:/Users/Ruben Ponce/OneDrive/Documents/fpgalcdparallel/examples/blinky_demo/elbert_v2_blinky.syr" 

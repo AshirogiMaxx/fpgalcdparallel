@@ -1,0 +1,325 @@
+Release 14.7 - xst P.20131013 (nt64)
+Copyright (c) 1995-2013 Xilinx, Inc.  All rights reserved.
+--> 
+TABLE OF CONTENTS
+  1) Synthesis Options Summary
+  2) HDL Compilation
+  3) Design Hierarchy Analysis
+  4) HDL Analysis
+  5) HDL Synthesis
+     5.1) HDL Synthesis Report
+  6) Advanced HDL Synthesis
+     6.1) Advanced HDL Synthesis Report
+  7) Low Level Synthesis
+  8) Partition Report
+  9) Final Report
+	9.1) Device utilization summary
+	9.2) Partition Resource Summary
+	9.3) TIMING REPORT
+
+
+=========================================================================
+*                      Synthesis Options Summary                        *
+=========================================================================
+---- Source Parameters
+Input File Name                    : "elbert_v2_blinky.prj"
+Input Format                       : mixed
+
+---- Target Parameters
+Output File Name                   : "elbert_v2_blinky"
+Output Format                      : NGC
+Target Device                      : xc3s50a-4-tq144
+
+---- Source Options
+Top Module Name                    : elbert_v2_blinky
+
+---- General Options
+Optimization Goal                  : Speed
+Optimization Effort                : 1
+
+=========================================================================
+
+
+=========================================================================
+*                          HDL Compilation                              *
+=========================================================================
+Compiling verilog file "C:\Users\Ruben Ponce\OneDrive\Documents\fpgalcdparallel\scripts\..\examples\blinky_demo\elbert_v2_blinky.v" in library work
+Module <elbert_v2_blinky> compiled
+No errors in compilation
+Analysis of file <"elbert_v2_blinky.prj"> succeeded.
+ 
+
+=========================================================================
+*                     Design Hierarchy Analysis                         *
+=========================================================================
+Analyzing hierarchy for module <elbert_v2_blinky> in library <work> with parameters.
+	TICK_DIV = 6000000
+
+
+=========================================================================
+*                            HDL Analysis                               *
+=========================================================================
+Analyzing top module <elbert_v2_blinky>.
+	TICK_DIV = 6000000
+Module <elbert_v2_blinky> is correct for synthesis.
+ 
+
+=========================================================================
+*                           HDL Synthesis                               *
+=========================================================================
+
+Performing bidirectional port resolution...
+
+Synthesizing Unit <elbert_v2_blinky>.
+    Related source file is "C:\Users\Ruben Ponce\OneDrive\Documents\fpgalcdparallel\scripts\..\examples\blinky_demo\elbert_v2_blinky.v".
+    Found 8-bit register for signal <led>.
+    Found 23-bit up counter for signal <div_cnt>.
+    Found 8-bit up counter for signal <led_cnt>.
+    Found 2-bit register for signal <rst_sync>.
+    Summary:
+	inferred   2 Counter(s).
+	inferred  10 D-type flip-flop(s).
+Unit <elbert_v2_blinky> synthesized.
+
+
+=========================================================================
+HDL Synthesis Report
+
+Macro Statistics
+# Counters                                             : 2
+ 23-bit up counter                                     : 1
+ 8-bit up counter                                      : 1
+# Registers                                            : 2
+ 2-bit register                                        : 1
+ 8-bit register                                        : 1
+
+=========================================================================
+
+=========================================================================
+*                       Advanced HDL Synthesis                          *
+=========================================================================
+
+
+=========================================================================
+Advanced HDL Synthesis Report
+
+Macro Statistics
+# Counters                                             : 2
+ 23-bit up counter                                     : 1
+ 8-bit up counter                                      : 1
+# Registers                                            : 10
+ Flip-Flops                                            : 10
+
+=========================================================================
+
+=========================================================================
+*                         Low Level Synthesis                           *
+=========================================================================
+
+Optimizing unit <elbert_v2_blinky> ...
+
+Mapping all equations...
+Building and optimizing final netlist ...
+
+Final Macro Processing ...
+
+Processing Unit <elbert_v2_blinky> :
+	Found 2-bit shift register for signal <rst_sync_1>.
+Unit <elbert_v2_blinky> processed.
+
+=========================================================================
+Final Register Report
+
+Macro Statistics
+# Registers                                            : 39
+ Flip-Flops                                            : 39
+# Shift Registers                                      : 1
+ 2-bit shift register                                  : 1
+
+=========================================================================
+
+=========================================================================
+*                           Partition Report                            *
+=========================================================================
+
+Partition Implementation Status
+-------------------------------
+
+  No Partitions were found in this design.
+
+-------------------------------
+
+=========================================================================
+*                            Final Report                               *
+=========================================================================
+Final Results
+Top Level Output File Name         : elbert_v2_blinky
+Output Format                      : NGC
+Optimization Goal                  : Speed
+Keep Hierarchy                     : no
+
+Design Statistics
+# IOs                              : 18
+
+Cell Usage :
+# BELS                             : 115
+#      GND                         : 1
+#      INV                         : 4
+#      LUT1                        : 29
+#      LUT2                        : 1
+#      LUT3                        : 8
+#      LUT4                        : 5
+#      MUXCY                       : 35
+#      VCC                         : 1
+#      XORCY                       : 31
+# FlipFlops/Latches                : 40
+#      FD                          : 1
+#      FDR                         : 30
+#      FDRE                        : 8
+#      FDRS                        : 1
+# Shift Registers                  : 1
+#      SRL16                       : 1
+# Clock Buffers                    : 1
+#      BUFGP                       : 1
+# IO Buffers                       : 17
+#      IBUF                        : 9
+#      OBUF                        : 8
+=========================================================================
+
+Device utilization summary:
+---------------------------
+
+Selected Device : 3s50atq144-4 
+
+ Number of Slices:                       25  out of    704     3%  
+ Number of Slice Flip Flops:             40  out of   1408     2%  
+ Number of 4 input LUTs:                 48  out of   1408     3%  
+    Number used as logic:                47
+    Number used as Shift registers:       1
+ Number of IOs:                          18
+ Number of bonded IOBs:                  18  out of    108    16%  
+ Number of GCLKs:                         1  out of     24     4%  
+
+---------------------------
+Partition Resource Summary:
+---------------------------
+
+  No Partitions were found in this design.
+
+---------------------------
+
+
+=========================================================================
+TIMING REPORT
+
+NOTE: THESE TIMING NUMBERS ARE ONLY A SYNTHESIS ESTIMATE.
+      FOR ACCURATE TIMING INFORMATION PLEASE REFER TO THE TRACE REPORT
+      GENERATED AFTER PLACE-and-ROUTE.
+
+Clock Information:
+------------------
+-----------------------------------+------------------------+-------+
+Clock Signal                       | Clock buffer(FF name)  | Load  |
+-----------------------------------+------------------------+-------+
+clk_12m                            | BUFGP                  | 41    |
+-----------------------------------+------------------------+-------+
+
+Asynchronous Control Signals Information:
+----------------------------------------
+No asynchronous control signals found in this design
+
+Timing Summary:
+---------------
+Speed Grade: -4
+
+   Minimum period: 6.476ns (Maximum Frequency: 154.416MHz)
+   Minimum input arrival time before clock: 2.926ns
+   Maximum output required time after clock: 5.531ns
+   Maximum combinational path delay: No path found
+
+Timing Detail:
+--------------
+All values displayed in nanoseconds (ns)
+
+=========================================================================
+Timing constraint: Default period analysis for Clock 'clk_12m'
+  Clock period: 6.476ns (frequency: 154.416MHz)
+  Total number of paths / destination ports: 1073 / 87
+-------------------------------------------------------------------------
+Delay:               6.476ns (Levels of Logic = 8)
+  Source:            div_cnt_8 (FF)
+  Destination:       div_cnt_0 (FF)
+  Source Clock:      clk_12m rising
+  Destination Clock: clk_12m rising
+
+  Data Path: div_cnt_8 to div_cnt_0
+                                Gate     Net
+    Cell:in->out      fanout   Delay   Delay  Logical Name (Net Name)
+    ----------------------------------------  ------------
+     FDR:C->Q              2   0.591   0.590  div_cnt_8 (div_cnt_8)
+     LUT3:I0->O            1   0.648   0.000  led_cnt_cmp_eq0000_wg_lut<0> (led_cnt_cmp_eq0000_wg_lut<0>)
+     MUXCY:S->O            1   0.632   0.000  led_cnt_cmp_eq0000_wg_cy<0> (led_cnt_cmp_eq0000_wg_cy<0>)
+     MUXCY:CI->O           1   0.065   0.000  led_cnt_cmp_eq0000_wg_cy<1> (led_cnt_cmp_eq0000_wg_cy<1>)
+     MUXCY:CI->O           1   0.065   0.000  led_cnt_cmp_eq0000_wg_cy<2> (led_cnt_cmp_eq0000_wg_cy<2>)
+     MUXCY:CI->O           1   0.065   0.000  led_cnt_cmp_eq0000_wg_cy<3> (led_cnt_cmp_eq0000_wg_cy<3>)
+     MUXCY:CI->O           1   0.065   0.000  led_cnt_cmp_eq0000_wg_cy<4> (led_cnt_cmp_eq0000_wg_cy<4>)
+     MUXCY:CI->O           9   0.141   0.900  led_cnt_cmp_eq0000_wg_cy<5> (led_cnt_cmp_eq0000)
+     LUT2:I1->O           23   0.643   1.202  div_cnt_or00001 (div_cnt_or0000)
+     FDR:R                     0.869          div_cnt_0
+    ----------------------------------------
+    Total                      6.476ns (3.784ns logic, 2.692ns route)
+                                       (58.4% logic, 41.6% route)
+
+=========================================================================
+Timing constraint: Default OFFSET IN BEFORE for Clock 'clk_12m'
+  Total number of paths / destination ports: 16 / 9
+-------------------------------------------------------------------------
+Offset:              2.926ns (Levels of Logic = 2)
+  Source:            dip_sw_n<7> (PAD)
+  Destination:       led_7 (FF)
+  Destination Clock: clk_12m rising
+
+  Data Path: dip_sw_n<7> to led_7
+                                Gate     Net
+    Cell:in->out      fanout   Delay   Delay  Logical Name (Net Name)
+    ----------------------------------------  ------------
+     IBUF:I->O             8   0.849   0.757  dip_sw_n_7_IBUF (dip_sw_n_7_IBUF)
+     INV:I->O              1   0.648   0.420  led_mux0000<7>11_INV_0 (led_mux0000<7>1)
+     FDRS:D                    0.252          led_7
+    ----------------------------------------
+    Total                      2.926ns (1.749ns logic, 1.177ns route)
+                                       (59.8% logic, 40.2% route)
+
+=========================================================================
+Timing constraint: Default OFFSET OUT AFTER for Clock 'clk_12m'
+  Total number of paths / destination ports: 8 / 8
+-------------------------------------------------------------------------
+Offset:              5.531ns (Levels of Logic = 1)
+  Source:            led_7 (FF)
+  Destination:       led<7> (PAD)
+  Source Clock:      clk_12m rising
+
+  Data Path: led_7 to led<7>
+                                Gate     Net
+    Cell:in->out      fanout   Delay   Delay  Logical Name (Net Name)
+    ----------------------------------------  ------------
+     FDRS:C->Q             1   0.591   0.420  led_7 (led_7)
+     OBUF:I->O                 4.520          led_7_OBUF (led<7>)
+    ----------------------------------------
+    Total                      5.531ns (5.111ns logic, 0.420ns route)
+                                       (92.4% logic, 7.6% route)
+
+=========================================================================
+
+
+Total REAL time to Xst completion: 4.00 secs
+Total CPU time to Xst completion: 3.79 secs
+ 
+--> 
+
+Total memory usage is 4482672 kilobytes
+
+Number of errors   :    0 (   0 filtered)
+Number of warnings :    0 (   0 filtered)
+Number of infos    :    0 (   0 filtered)
+

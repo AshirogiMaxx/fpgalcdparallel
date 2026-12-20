@@ -1,0 +1,29 @@
+Release 14.7 Drc P.20131013 (nt64)
+Copyright (c) 1995-2013 Xilinx, Inc.  All rights reserved.
+
+Wed Dec 16 21:59:44 2026
+
+drc -z elbert_v2_lcd_top.ncd elbert_v2_lcd_top.pcf
+
+WARNING:PhysDesignRules:812 - Dangling pin <DIA0> on
+   block:<u_lcd_ctrl/u_init_rom/Mrom_entry_mux0000>:<RAMB16BWE_RAMB16BWE>.
+WARNING:PhysDesignRules:812 - Dangling pin <DIA1> on
+   block:<u_lcd_ctrl/u_init_rom/Mrom_entry_mux0000>:<RAMB16BWE_RAMB16BWE>.
+WARNING:PhysDesignRules:812 - Dangling pin <DIA2> on
+   block:<u_lcd_ctrl/u_init_rom/Mrom_entry_mux0000>:<RAMB16BWE_RAMB16BWE>.
+WARNING:PhysDesignRules:812 - Dangling pin <DIA3> on
+   block:<u_lcd_ctrl/u_init_rom/Mrom_entry_mux0000>:<RAMB16BWE_RAMB16BWE>.
+WARNING:PhysDesignRules:812 - Dangling pin <DIA4> on
+   block:<u_lcd_ctrl/u_init_rom/Mrom_entry_mux0000>:<RAMB16BWE_RAMB16BWE>.
+WARNING:PhysDesignRules:812 - Dangling pin <DIA5> on
+   block:<u_lcd_ctrl/u_init_rom/Mrom_entry_mux0000>:<RAMB16BWE_RAMB16BWE>.
+WARNING:PhysDesignRules:812 - Dangling pin <DIA6> on
+   block:<u_lcd_ctrl/u_init_rom/Mrom_entry_mux0000>:<RAMB16BWE_RAMB16BWE>.
+WARNING:PhysDesignRules:812 - Dangling pin <DIA7> on
+   block:<u_lcd_ctrl/u_init_rom/Mrom_entry_mux0000>:<RAMB16BWE_RAMB16BWE>.
+WARNING:PhysDesignRules:812 - Dangling pin <DIA8> on
+   block:<u_lcd_ctrl/u_init_rom/Mrom_entry_mux0000>:<RAMB16BWE_RAMB16BWE>.
+WARNING:PhysDesignRules:812 - Dangling pin <DIA9> on
+   block:<u_lcd_ctrl/u_init_rom/Mrom_entry_mux0000>:<RAMB16BWE_RAMB16BWE>.
+DRC detected 0 errors and 10 warnings.  Please see the previously displayed
+individual error or warning messages for more details.

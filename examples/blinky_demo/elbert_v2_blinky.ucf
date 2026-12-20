@@ -1,0 +1,34 @@
+# =============================================================================
+# User Constraints File (UCF) - Numato Elbert V2 Blinky Demo
+# Target Device: Xilinx Spartan-3A XC3S50A-4TQ144C
+# =============================================================================
+
+# --- 12 MHz Onboard Clock ---
+NET "clk_12m" LOC = P129 | IOSTANDARD = LVCMOS33;
+NET "clk_12m" TNM_NET = "clk_12m";
+TIMESPEC "TS_clk_12m" = PERIOD "clk_12m" 12 MHz HIGH 50%;
+
+# --- Push Button SW1 (Active-Low, requires internal PULLUP) ---
+NET "btn_rst_n" LOC = P80 | IOSTANDARD = LVCMOS33 | PULLUP;
+
+# --- 8-Way DIP Switch (Active-Low, requires internal PULLUP) ---
+# Switch 1 -> dip_sw_n[0] ... Switch 8 -> dip_sw_n[7]
+NET "dip_sw_n<0>" LOC = P58 | IOSTANDARD = LVCMOS33 | PULLUP;
+NET "dip_sw_n<1>" LOC = P59 | IOSTANDARD = LVCMOS33 | PULLUP;
+NET "dip_sw_n<2>" LOC = P60 | IOSTANDARD = LVCMOS33 | PULLUP;
+NET "dip_sw_n<3>" LOC = P63 | IOSTANDARD = LVCMOS33 | PULLUP;
+NET "dip_sw_n<4>" LOC = P64 | IOSTANDARD = LVCMOS33 | PULLUP;
+NET "dip_sw_n<5>" LOC = P68 | IOSTANDARD = LVCMOS33 | PULLUP;
+NET "dip_sw_n<6>" LOC = P69 | IOSTANDARD = LVCMOS33 | PULLUP;
+NET "dip_sw_n<7>" LOC = P70 | IOSTANDARD = LVCMOS33 | PULLUP;
+
+# --- 8 Onboard LEDs (Active-High) ---
+# LED D1 (rightmost) -> led[0] ... LED D8 (leftmost) -> led[7]
+NET "led<0>" LOC = P55 | IOSTANDARD = LVCMOS33 | DRIVE = 8 | SLEW = SLOW;
+NET "led<1>" LOC = P54 | IOSTANDARD = LVCMOS33 | DRIVE = 8 | SLEW = SLOW;
+NET "led<2>" LOC = P51 | IOSTANDARD = LVCMOS33 | DRIVE = 8 | SLEW = SLOW;
+NET "led<3>" LOC = P50 | IOSTANDARD = LVCMOS33 | DRIVE = 8 | SLEW = SLOW;
+NET "led<4>" LOC = P49 | IOSTANDARD = LVCMOS33 | DRIVE = 8 | SLEW = SLOW;
+NET "led<5>" LOC = P48 | IOSTANDARD = LVCMOS33 | DRIVE = 8 | SLEW = SLOW;
+NET "led<6>" LOC = P47 | IOSTANDARD = LVCMOS33 | DRIVE = 8 | SLEW = SLOW;
+NET "led<7>" LOC = P46 | IOSTANDARD = LVCMOS33 | DRIVE = 8 | SLEW = SLOW;

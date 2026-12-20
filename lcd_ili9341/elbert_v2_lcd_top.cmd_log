@@ -1,0 +1,1 @@
+xst -intstyle ise -ifn "C:/Users/Ruben Ponce/OneDrive/Documents/fpgalcdparallel/lcd_ili9341/elbert_v2_lcd_top.xst" -ofn "C:/Users/Ruben Ponce/OneDrive/Documents/fpgalcdparallel/lcd_ili9341/elbert_v2_lcd_top.syr" 

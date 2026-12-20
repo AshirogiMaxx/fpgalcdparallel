@@ -1,0 +1,580 @@
+--------------------------------------------------------------------------------
+Release 14.7 Trace  (nt64)
+Copyright (c) 1995-2013 Xilinx, Inc.  All rights reserved.
+
+C:\Xilinx\14.7\ISE_DS\ISE\bin\nt64\unwrapped\trce.exe -v 3 -s 4 -n 3 -fastpaths
+-xml elbert_v2_lcd_top.twx elbert_v2_lcd_top.ncd -o elbert_v2_lcd_top.twr
+elbert_v2_lcd_top.pcf
+
+Design file:              elbert_v2_lcd_top.ncd
+Physical constraint file: elbert_v2_lcd_top.pcf
+Device,package,speed:     xc3s50a,tq144,-4 (PRODUCTION 1.42 2013-10-13)
+Report level:             verbose report
+
+Environment Variable      Effect 
+--------------------      ------ 
+NONE                      No environment variables were set
+--------------------------------------------------------------------------------
+
+INFO:Timing:3412 - To improve timing, see the Timing Closure User Guide (UG612).
+INFO:Timing:2752 - To get complete path coverage, use the unconstrained paths 
+   option. All paths that are not constrained will be reported in the 
+   unconstrained paths section(s) of the report.
+INFO:Timing:3339 - The clock-to-out numbers in this timing report are based on 
+   a 50 Ohm transmission line loading model.  For the details of this model, 
+   and for more information on accounting for different loading conditions, 
+   please see the device datasheet.
+INFO:Timing:3390 - This architecture does not support a default System Jitter 
+   value, please add SYSTEM_JITTER constraint to the UCF to modify the Clock 
+   Uncertainty calculation.
+INFO:Timing:3389 - This architecture does not support 'Discrete Jitter' and 
+   'Phase Error' calculations, these terms will be zero in the Clock 
+   Uncertainty calculation.  Please make appropriate modification to 
+   SYSTEM_JITTER to account for the unsupported Discrete Jitter and Phase 
+   Error.
+
+================================================================================
+Timing constraint: TS_clk_12m = PERIOD TIMEGRP "clk_12m" 12 MHz HIGH 50%;
+For more information, see Period Analysis in the Timing Closure User Guide (UG612).
+
+ 7823 paths analyzed, 611 endpoints analyzed, 0 failing endpoints
+ 0 timing errors detected. (0 setup errors, 0 hold errors, 0 component switching limit errors)
+ Minimum period is  11.565ns.
+--------------------------------------------------------------------------------
+
+Paths for end point u_lcd_ctrl/ms_rem_3 (SLICE_X19Y14.SR), 91 paths
+--------------------------------------------------------------------------------
+Slack (setup path):     71.768ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               u_lcd_ctrl/ms_rem_5 (FF)
+  Destination:          u_lcd_ctrl/ms_rem_3 (FF)
+  Requirement:          83.333ns
+  Data Path Delay:      11.559ns (Levels of Logic = 6)
+  Clock Path Skew:      -0.006ns (0.004 - 0.010)
+  Source Clock:         clk_12m_BUFGP rising at 0.000ns
+  Destination Clock:    clk_12m_BUFGP rising at 83.333ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: u_lcd_ctrl/ms_rem_5 to u_lcd_ctrl/ms_rem_3
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X19Y13.YQ      Tcko                  0.580   u_lcd_ctrl/ms_rem<5>
+                                                       u_lcd_ctrl/ms_rem_5
+    SLICE_X20Y14.F3      net (fanout=5)        1.377   u_lcd_ctrl/ms_rem<5>
+    SLICE_X20Y14.X       Tilo                  0.692   u_lcd_ctrl/ms_rem<6>
+                                                       u_lcd_ctrl/Msub_ms_rem_share0000_cy<4>11_SW0
+    SLICE_X20Y16.G3      net (fanout=1)        0.436   N97
+    SLICE_X20Y16.Y       Tilo                  0.707   u_lcd_ctrl/lcd_rst_n
+                                                       u_lcd_ctrl/state_cmp_eq00001
+    SLICE_X16Y14.F1      net (fanout=12)       1.196   u_lcd_ctrl/state_cmp_eq0000
+    SLICE_X16Y14.X       Tilo                  0.692   N52
+                                                       u_lcd_ctrl/ms_sub_cnt_mux0000<0>1_SW1
+    SLICE_X18Y16.G1      net (fanout=1)        0.872   N52
+    SLICE_X18Y16.Y       Tilo                  0.707   u_lcd_ctrl/N56
+                                                       u_lcd_ctrl/ms_sub_cnt_mux0000<0>1
+    SLICE_X18Y16.F4      net (fanout=16)       0.094   u_lcd_ctrl/N01
+    SLICE_X18Y16.X       Tilo                  0.692   u_lcd_ctrl/N56
+                                                       u_lcd_ctrl/ms_rem_mux0000<1>14
+    SLICE_X18Y15.G2      net (fanout=4)        0.636   u_lcd_ctrl/N56
+    SLICE_X18Y15.Y       Tilo                  0.707   N47
+                                                       u_lcd_ctrl/ms_rem_mux0000<4>1_SW0
+    SLICE_X19Y14.SR      net (fanout=1)        1.304   N47
+    SLICE_X19Y14.CLK     Tsrck                 0.867   u_lcd_ctrl/ms_rem<3>
+                                                       u_lcd_ctrl/ms_rem_3
+    -------------------------------------------------  ---------------------------
+    Total                                     11.559ns (5.644ns logic, 5.915ns route)
+                                                       (48.8% logic, 51.2% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     72.221ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               u_lcd_ctrl/ms_rem_0 (FF)
+  Destination:          u_lcd_ctrl/ms_rem_3 (FF)
+  Requirement:          83.333ns
+  Data Path Delay:      11.112ns (Levels of Logic = 6)
+  Clock Path Skew:      0.000ns
+  Source Clock:         clk_12m_BUFGP rising at 0.000ns
+  Destination Clock:    clk_12m_BUFGP rising at 83.333ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: u_lcd_ctrl/ms_rem_0 to u_lcd_ctrl/ms_rem_3
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X19Y15.YQ      Tcko                  0.580   u_lcd_ctrl/ms_rem<0>
+                                                       u_lcd_ctrl/ms_rem_0
+    SLICE_X21Y19.G3      net (fanout=5)        0.874   u_lcd_ctrl/ms_rem<0>
+    SLICE_X21Y19.Y       Tilo                  0.648   u_lcd_ctrl/ms_rem_mux0000<3>121
+                                                       u_lcd_ctrl/Msub_ms_rem_share0000_cy<2>11
+    SLICE_X20Y16.G1      net (fanout=5)        0.536   u_lcd_ctrl/Msub_ms_rem_share0000_cy<2>
+    SLICE_X20Y16.Y       Tilo                  0.707   u_lcd_ctrl/lcd_rst_n
+                                                       u_lcd_ctrl/state_cmp_eq00001
+    SLICE_X16Y14.F1      net (fanout=12)       1.196   u_lcd_ctrl/state_cmp_eq0000
+    SLICE_X16Y14.X       Tilo                  0.692   N52
+                                                       u_lcd_ctrl/ms_sub_cnt_mux0000<0>1_SW1
+    SLICE_X18Y16.G1      net (fanout=1)        0.872   N52
+    SLICE_X18Y16.Y       Tilo                  0.707   u_lcd_ctrl/N56
+                                                       u_lcd_ctrl/ms_sub_cnt_mux0000<0>1
+    SLICE_X18Y16.F4      net (fanout=16)       0.094   u_lcd_ctrl/N01
+    SLICE_X18Y16.X       Tilo                  0.692   u_lcd_ctrl/N56
+                                                       u_lcd_ctrl/ms_rem_mux0000<1>14
+    SLICE_X18Y15.G2      net (fanout=4)        0.636   u_lcd_ctrl/N56
+    SLICE_X18Y15.Y       Tilo                  0.707   N47
+                                                       u_lcd_ctrl/ms_rem_mux0000<4>1_SW0
+    SLICE_X19Y14.SR      net (fanout=1)        1.304   N47
+    SLICE_X19Y14.CLK     Tsrck                 0.867   u_lcd_ctrl/ms_rem<3>
+                                                       u_lcd_ctrl/ms_rem_3
+    -------------------------------------------------  ---------------------------
+    Total                                     11.112ns (5.600ns logic, 5.512ns route)
+                                                       (50.4% logic, 49.6% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     72.485ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               u_lcd_ctrl/ms_rem_6 (FF)
+  Destination:          u_lcd_ctrl/ms_rem_3 (FF)
+  Requirement:          83.333ns
+  Data Path Delay:      10.807ns (Levels of Logic = 6)
+  Clock Path Skew:      -0.041ns (0.226 - 0.267)
+  Source Clock:         clk_12m_BUFGP rising at 0.000ns
+  Destination Clock:    clk_12m_BUFGP rising at 83.333ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: u_lcd_ctrl/ms_rem_6 to u_lcd_ctrl/ms_rem_3
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X20Y14.YQ      Tcko                  0.676   u_lcd_ctrl/ms_rem<6>
+                                                       u_lcd_ctrl/ms_rem_6
+    SLICE_X20Y14.F2      net (fanout=4)        0.529   u_lcd_ctrl/ms_rem<6>
+    SLICE_X20Y14.X       Tilo                  0.692   u_lcd_ctrl/ms_rem<6>
+                                                       u_lcd_ctrl/Msub_ms_rem_share0000_cy<4>11_SW0
+    SLICE_X20Y16.G3      net (fanout=1)        0.436   N97
+    SLICE_X20Y16.Y       Tilo                  0.707   u_lcd_ctrl/lcd_rst_n
+                                                       u_lcd_ctrl/state_cmp_eq00001
+    SLICE_X16Y14.F1      net (fanout=12)       1.196   u_lcd_ctrl/state_cmp_eq0000
+    SLICE_X16Y14.X       Tilo                  0.692   N52
+                                                       u_lcd_ctrl/ms_sub_cnt_mux0000<0>1_SW1
+    SLICE_X18Y16.G1      net (fanout=1)        0.872   N52
+    SLICE_X18Y16.Y       Tilo                  0.707   u_lcd_ctrl/N56
+                                                       u_lcd_ctrl/ms_sub_cnt_mux0000<0>1
+    SLICE_X18Y16.F4      net (fanout=16)       0.094   u_lcd_ctrl/N01
+    SLICE_X18Y16.X       Tilo                  0.692   u_lcd_ctrl/N56
+                                                       u_lcd_ctrl/ms_rem_mux0000<1>14
+    SLICE_X18Y15.G2      net (fanout=4)        0.636   u_lcd_ctrl/N56
+    SLICE_X18Y15.Y       Tilo                  0.707   N47
+                                                       u_lcd_ctrl/ms_rem_mux0000<4>1_SW0
+    SLICE_X19Y14.SR      net (fanout=1)        1.304   N47
+    SLICE_X19Y14.CLK     Tsrck                 0.867   u_lcd_ctrl/ms_rem<3>
+                                                       u_lcd_ctrl/ms_rem_3
+    -------------------------------------------------  ---------------------------
+    Total                                     10.807ns (5.740ns logic, 5.067ns route)
+                                                       (53.1% logic, 46.9% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point u_lcd_ctrl/ms_rem_5 (SLICE_X19Y13.SR), 93 paths
+--------------------------------------------------------------------------------
+Slack (setup path):     72.647ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               u_lcd_ctrl/ms_rem_5 (FF)
+  Destination:          u_lcd_ctrl/ms_rem_5 (FF)
+  Requirement:          83.333ns
+  Data Path Delay:      10.686ns (Levels of Logic = 6)
+  Clock Path Skew:      0.000ns
+  Source Clock:         clk_12m_BUFGP rising at 0.000ns
+  Destination Clock:    clk_12m_BUFGP rising at 83.333ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: u_lcd_ctrl/ms_rem_5 to u_lcd_ctrl/ms_rem_5
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X19Y13.YQ      Tcko                  0.580   u_lcd_ctrl/ms_rem<5>
+                                                       u_lcd_ctrl/ms_rem_5
+    SLICE_X20Y14.F3      net (fanout=5)        1.377   u_lcd_ctrl/ms_rem<5>
+    SLICE_X20Y14.X       Tilo                  0.692   u_lcd_ctrl/ms_rem<6>
+                                                       u_lcd_ctrl/Msub_ms_rem_share0000_cy<4>11_SW0
+    SLICE_X20Y16.G3      net (fanout=1)        0.436   N97
+    SLICE_X20Y16.Y       Tilo                  0.707   u_lcd_ctrl/lcd_rst_n
+                                                       u_lcd_ctrl/state_cmp_eq00001
+    SLICE_X16Y14.F1      net (fanout=12)       1.196   u_lcd_ctrl/state_cmp_eq0000
+    SLICE_X16Y14.X       Tilo                  0.692   N52
+                                                       u_lcd_ctrl/ms_sub_cnt_mux0000<0>1_SW1
+    SLICE_X18Y16.G1      net (fanout=1)        0.872   N52
+    SLICE_X18Y16.Y       Tilo                  0.707   u_lcd_ctrl/N56
+                                                       u_lcd_ctrl/ms_sub_cnt_mux0000<0>1
+    SLICE_X18Y16.F4      net (fanout=16)       0.094   u_lcd_ctrl/N01
+    SLICE_X18Y16.X       Tilo                  0.692   u_lcd_ctrl/N56
+                                                       u_lcd_ctrl/ms_rem_mux0000<1>14
+    SLICE_X19Y15.F3      net (fanout=4)        0.558   u_lcd_ctrl/N56
+    SLICE_X19Y15.X       Tilo                  0.643   u_lcd_ctrl/ms_rem<0>
+                                                       u_lcd_ctrl/ms_rem_mux0000<2>1_SW0
+    SLICE_X19Y13.SR      net (fanout=1)        0.573   N49
+    SLICE_X19Y13.CLK     Tsrck                 0.867   u_lcd_ctrl/ms_rem<5>
+                                                       u_lcd_ctrl/ms_rem_5
+    -------------------------------------------------  ---------------------------
+    Total                                     10.686ns (5.580ns logic, 5.106ns route)
+                                                       (52.2% logic, 47.8% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     73.098ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               u_lcd_ctrl/ms_rem_0 (FF)
+  Destination:          u_lcd_ctrl/ms_rem_5 (FF)
+  Requirement:          83.333ns
+  Data Path Delay:      10.239ns (Levels of Logic = 6)
+  Clock Path Skew:      0.004ns (0.008 - 0.004)
+  Source Clock:         clk_12m_BUFGP rising at 0.000ns
+  Destination Clock:    clk_12m_BUFGP rising at 83.333ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: u_lcd_ctrl/ms_rem_0 to u_lcd_ctrl/ms_rem_5
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X19Y15.YQ      Tcko                  0.580   u_lcd_ctrl/ms_rem<0>
+                                                       u_lcd_ctrl/ms_rem_0
+    SLICE_X21Y19.G3      net (fanout=5)        0.874   u_lcd_ctrl/ms_rem<0>
+    SLICE_X21Y19.Y       Tilo                  0.648   u_lcd_ctrl/ms_rem_mux0000<3>121
+                                                       u_lcd_ctrl/Msub_ms_rem_share0000_cy<2>11
+    SLICE_X20Y16.G1      net (fanout=5)        0.536   u_lcd_ctrl/Msub_ms_rem_share0000_cy<2>
+    SLICE_X20Y16.Y       Tilo                  0.707   u_lcd_ctrl/lcd_rst_n
+                                                       u_lcd_ctrl/state_cmp_eq00001
+    SLICE_X16Y14.F1      net (fanout=12)       1.196   u_lcd_ctrl/state_cmp_eq0000
+    SLICE_X16Y14.X       Tilo                  0.692   N52
+                                                       u_lcd_ctrl/ms_sub_cnt_mux0000<0>1_SW1
+    SLICE_X18Y16.G1      net (fanout=1)        0.872   N52
+    SLICE_X18Y16.Y       Tilo                  0.707   u_lcd_ctrl/N56
+                                                       u_lcd_ctrl/ms_sub_cnt_mux0000<0>1
+    SLICE_X18Y16.F4      net (fanout=16)       0.094   u_lcd_ctrl/N01
+    SLICE_X18Y16.X       Tilo                  0.692   u_lcd_ctrl/N56
+                                                       u_lcd_ctrl/ms_rem_mux0000<1>14
+    SLICE_X19Y15.F3      net (fanout=4)        0.558   u_lcd_ctrl/N56
+    SLICE_X19Y15.X       Tilo                  0.643   u_lcd_ctrl/ms_rem<0>
+                                                       u_lcd_ctrl/ms_rem_mux0000<2>1_SW0
+    SLICE_X19Y13.SR      net (fanout=1)        0.573   N49
+    SLICE_X19Y13.CLK     Tsrck                 0.867   u_lcd_ctrl/ms_rem<5>
+                                                       u_lcd_ctrl/ms_rem_5
+    -------------------------------------------------  ---------------------------
+    Total                                     10.239ns (5.536ns logic, 4.703ns route)
+                                                       (54.1% logic, 45.9% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     73.362ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               u_lcd_ctrl/ms_rem_6 (FF)
+  Destination:          u_lcd_ctrl/ms_rem_5 (FF)
+  Requirement:          83.333ns
+  Data Path Delay:      9.934ns (Levels of Logic = 6)
+  Clock Path Skew:      -0.037ns (0.230 - 0.267)
+  Source Clock:         clk_12m_BUFGP rising at 0.000ns
+  Destination Clock:    clk_12m_BUFGP rising at 83.333ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: u_lcd_ctrl/ms_rem_6 to u_lcd_ctrl/ms_rem_5
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X20Y14.YQ      Tcko                  0.676   u_lcd_ctrl/ms_rem<6>
+                                                       u_lcd_ctrl/ms_rem_6
+    SLICE_X20Y14.F2      net (fanout=4)        0.529   u_lcd_ctrl/ms_rem<6>
+    SLICE_X20Y14.X       Tilo                  0.692   u_lcd_ctrl/ms_rem<6>
+                                                       u_lcd_ctrl/Msub_ms_rem_share0000_cy<4>11_SW0
+    SLICE_X20Y16.G3      net (fanout=1)        0.436   N97
+    SLICE_X20Y16.Y       Tilo                  0.707   u_lcd_ctrl/lcd_rst_n
+                                                       u_lcd_ctrl/state_cmp_eq00001
+    SLICE_X16Y14.F1      net (fanout=12)       1.196   u_lcd_ctrl/state_cmp_eq0000
+    SLICE_X16Y14.X       Tilo                  0.692   N52
+                                                       u_lcd_ctrl/ms_sub_cnt_mux0000<0>1_SW1
+    SLICE_X18Y16.G1      net (fanout=1)        0.872   N52
+    SLICE_X18Y16.Y       Tilo                  0.707   u_lcd_ctrl/N56
+                                                       u_lcd_ctrl/ms_sub_cnt_mux0000<0>1
+    SLICE_X18Y16.F4      net (fanout=16)       0.094   u_lcd_ctrl/N01
+    SLICE_X18Y16.X       Tilo                  0.692   u_lcd_ctrl/N56
+                                                       u_lcd_ctrl/ms_rem_mux0000<1>14
+    SLICE_X19Y15.F3      net (fanout=4)        0.558   u_lcd_ctrl/N56
+    SLICE_X19Y15.X       Tilo                  0.643   u_lcd_ctrl/ms_rem<0>
+                                                       u_lcd_ctrl/ms_rem_mux0000<2>1_SW0
+    SLICE_X19Y13.SR      net (fanout=1)        0.573   N49
+    SLICE_X19Y13.CLK     Tsrck                 0.867   u_lcd_ctrl/ms_rem<5>
+                                                       u_lcd_ctrl/ms_rem_5
+    -------------------------------------------------  ---------------------------
+    Total                                      9.934ns (5.676ns logic, 4.258ns route)
+                                                       (57.1% logic, 42.9% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point u_lcd_ctrl/bus_tx_byte_4 (SLICE_X8Y13.G2), 54 paths
+--------------------------------------------------------------------------------
+Slack (setup path):     72.679ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               u_lcd_ctrl/pix_y_4 (FF)
+  Destination:          u_lcd_ctrl/bus_tx_byte_4 (FF)
+  Requirement:          83.333ns
+  Data Path Delay:      10.590ns (Levels of Logic = 6)
+  Clock Path Skew:      -0.064ns (0.223 - 0.287)
+  Source Clock:         clk_12m_BUFGP rising at 0.000ns
+  Destination Clock:    clk_12m_BUFGP rising at 83.333ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: u_lcd_ctrl/pix_y_4 to u_lcd_ctrl/bus_tx_byte_4
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X7Y23.YQ       Tcko                  0.580   u_lcd_ctrl/pix_y<5>
+                                                       u_lcd_ctrl/pix_y_4
+    SLICE_X6Y21.F4       net (fanout=9)        2.248   u_lcd_ctrl/pix_y<4>
+    SLICE_X6Y21.X        Tilo                  0.692   u_lcd_ctrl/u_pattern/is_border49
+                                                       u_lcd_ctrl/u_pattern/is_border49
+    SLICE_X6Y18.F2       net (fanout=1)        0.351   u_lcd_ctrl/u_pattern/is_border49
+    SLICE_X6Y18.X        Tilo                  0.692   u_lcd_ctrl/u_pattern/is_border71
+                                                       u_lcd_ctrl/u_pattern/is_border71
+    SLICE_X4Y18.F2       net (fanout=3)        0.465   u_lcd_ctrl/u_pattern/is_border71
+    SLICE_X4Y18.X        Tilo                  0.692   u_lcd_ctrl/u_pattern/is_border
+                                                       u_lcd_ctrl/u_pattern/is_border135
+    SLICE_X6Y13.F2       net (fanout=5)        1.036   u_lcd_ctrl/u_pattern/is_border
+    SLICE_X6Y13.X        Tilo                  0.692   u_lcd_ctrl/u_pattern/Mmux_rgb565122203
+                                                       u_lcd_ctrl/u_pattern/Mmux_rgb565122203
+    SLICE_X11Y12.BX      net (fanout=6)        1.141   u_lcd_ctrl/u_pattern/Mmux_rgb565122203
+    SLICE_X11Y12.X       Tbxx                  0.756   N111
+                                                       u_lcd_ctrl/u_pattern/Mmux_rgb565122218_SW8
+    SLICE_X8Y13.G2       net (fanout=1)        0.428   N111
+    SLICE_X8Y13.CLK      Tgck                  0.817   u_lcd_ctrl/bus_tx_byte<4>
+                                                       u_lcd_ctrl/bus_tx_byte_mux0000<4>661
+                                                       u_lcd_ctrl/bus_tx_byte_4
+    -------------------------------------------------  ---------------------------
+    Total                                     10.590ns (4.921ns logic, 5.669ns route)
+                                                       (46.5% logic, 53.5% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     72.932ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               u_lcd_ctrl/pix_y_4 (FF)
+  Destination:          u_lcd_ctrl/bus_tx_byte_4 (FF)
+  Requirement:          83.333ns
+  Data Path Delay:      10.337ns (Levels of Logic = 6)
+  Clock Path Skew:      -0.064ns (0.223 - 0.287)
+  Source Clock:         clk_12m_BUFGP rising at 0.000ns
+  Destination Clock:    clk_12m_BUFGP rising at 83.333ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: u_lcd_ctrl/pix_y_4 to u_lcd_ctrl/bus_tx_byte_4
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X7Y23.YQ       Tcko                  0.580   u_lcd_ctrl/pix_y<5>
+                                                       u_lcd_ctrl/pix_y_4
+    SLICE_X7Y20.G1       net (fanout=9)        2.374   u_lcd_ctrl/pix_y<4>
+    SLICE_X7Y20.Y        Tilo                  0.648   u_lcd_ctrl/u_pattern/is_border95
+                                                       u_lcd_ctrl/u_pattern/is_border95_SW0
+    SLICE_X7Y20.F3       net (fanout=1)        0.043   u_lcd_ctrl/u_pattern/is_border95_SW0/O
+    SLICE_X7Y20.X        Tilo                  0.643   u_lcd_ctrl/u_pattern/is_border95
+                                                       u_lcd_ctrl/u_pattern/is_border95
+    SLICE_X4Y18.F1       net (fanout=3)        0.487   u_lcd_ctrl/u_pattern/is_border95
+    SLICE_X4Y18.X        Tilo                  0.692   u_lcd_ctrl/u_pattern/is_border
+                                                       u_lcd_ctrl/u_pattern/is_border135
+    SLICE_X6Y13.F2       net (fanout=5)        1.036   u_lcd_ctrl/u_pattern/is_border
+    SLICE_X6Y13.X        Tilo                  0.692   u_lcd_ctrl/u_pattern/Mmux_rgb565122203
+                                                       u_lcd_ctrl/u_pattern/Mmux_rgb565122203
+    SLICE_X11Y12.BX      net (fanout=6)        1.141   u_lcd_ctrl/u_pattern/Mmux_rgb565122203
+    SLICE_X11Y12.X       Tbxx                  0.756   N111
+                                                       u_lcd_ctrl/u_pattern/Mmux_rgb565122218_SW8
+    SLICE_X8Y13.G2       net (fanout=1)        0.428   N111
+    SLICE_X8Y13.CLK      Tgck                  0.817   u_lcd_ctrl/bus_tx_byte<4>
+                                                       u_lcd_ctrl/bus_tx_byte_mux0000<4>661
+                                                       u_lcd_ctrl/bus_tx_byte_4
+    -------------------------------------------------  ---------------------------
+    Total                                     10.337ns (4.828ns logic, 5.509ns route)
+                                                       (46.7% logic, 53.3% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     73.147ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               u_lcd_ctrl/pix_x_6 (FF)
+  Destination:          u_lcd_ctrl/bus_tx_byte_4 (FF)
+  Requirement:          83.333ns
+  Data Path Delay:      10.137ns (Levels of Logic = 6)
+  Clock Path Skew:      -0.049ns (0.223 - 0.272)
+  Source Clock:         clk_12m_BUFGP rising at 0.000ns
+  Destination Clock:    clk_12m_BUFGP rising at 83.333ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: u_lcd_ctrl/pix_x_6 to u_lcd_ctrl/bus_tx_byte_4
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X0Y18.YQ       Tcko                  0.676   u_lcd_ctrl/pix_x<7>
+                                                       u_lcd_ctrl/pix_x_6
+    SLICE_X6Y18.G1       net (fanout=15)       1.585   u_lcd_ctrl/pix_x<6>
+    SLICE_X6Y18.Y        Tilo                  0.707   u_lcd_ctrl/u_pattern/is_border71
+                                                       u_lcd_ctrl/u_pattern/is_border25
+    SLICE_X6Y18.F1       net (fanout=1)        0.450   u_lcd_ctrl/u_pattern/is_border25/O
+    SLICE_X6Y18.X        Tilo                  0.692   u_lcd_ctrl/u_pattern/is_border71
+                                                       u_lcd_ctrl/u_pattern/is_border71
+    SLICE_X4Y18.F2       net (fanout=3)        0.465   u_lcd_ctrl/u_pattern/is_border71
+    SLICE_X4Y18.X        Tilo                  0.692   u_lcd_ctrl/u_pattern/is_border
+                                                       u_lcd_ctrl/u_pattern/is_border135
+    SLICE_X6Y13.F2       net (fanout=5)        1.036   u_lcd_ctrl/u_pattern/is_border
+    SLICE_X6Y13.X        Tilo                  0.692   u_lcd_ctrl/u_pattern/Mmux_rgb565122203
+                                                       u_lcd_ctrl/u_pattern/Mmux_rgb565122203
+    SLICE_X11Y12.BX      net (fanout=6)        1.141   u_lcd_ctrl/u_pattern/Mmux_rgb565122203
+    SLICE_X11Y12.X       Tbxx                  0.756   N111
+                                                       u_lcd_ctrl/u_pattern/Mmux_rgb565122218_SW8
+    SLICE_X8Y13.G2       net (fanout=1)        0.428   N111
+    SLICE_X8Y13.CLK      Tgck                  0.817   u_lcd_ctrl/bus_tx_byte<4>
+                                                       u_lcd_ctrl/bus_tx_byte_mux0000<4>661
+                                                       u_lcd_ctrl/bus_tx_byte_4
+    -------------------------------------------------  ---------------------------
+    Total                                     10.137ns (5.032ns logic, 5.105ns route)
+                                                       (49.6% logic, 50.4% route)
+
+--------------------------------------------------------------------------------
+
+Hold Paths: TS_clk_12m = PERIOD TIMEGRP "clk_12m" 12 MHz HIGH 50%;
+--------------------------------------------------------------------------------
+
+Paths for end point dip_sync2_2 (SLICE_X15Y0.BY), 1 path
+--------------------------------------------------------------------------------
+Slack (hold path):      0.952ns (requirement - (clock path skew + uncertainty - data path))
+  Source:               dip_sync1_2 (FF)
+  Destination:          dip_sync2_2 (FF)
+  Requirement:          0.000ns
+  Data Path Delay:      0.965ns (Levels of Logic = 0)
+  Clock Path Skew:      0.013ns (0.085 - 0.072)
+  Source Clock:         clk_12m_BUFGP rising at 83.333ns
+  Destination Clock:    clk_12m_BUFGP rising at 83.333ns
+  Clock Uncertainty:    0.000ns
+
+  Minimum Data Path: dip_sync1_2 to dip_sync2_2
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X15Y1.YQ       Tcko                  0.464   dip_sync1<2>
+                                                       dip_sync1_2
+    SLICE_X15Y0.BY       net (fanout=1)        0.361   dip_sync1<2>
+    SLICE_X15Y0.CLK      Tckdi       (-Th)    -0.140   dip_sync2<2>
+                                                       dip_sync2_2
+    -------------------------------------------------  ---------------------------
+    Total                                      0.965ns (0.604ns logic, 0.361ns route)
+                                                       (62.6% logic, 37.4% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point dip_sync2_1 (SLICE_X12Y3.BX), 1 path
+--------------------------------------------------------------------------------
+Slack (hold path):      1.001ns (requirement - (clock path skew + uncertainty - data path))
+  Source:               dip_sync1_1 (FF)
+  Destination:          dip_sync2_1 (FF)
+  Requirement:          0.000ns
+  Data Path Delay:      1.036ns (Levels of Logic = 0)
+  Clock Path Skew:      0.035ns (0.305 - 0.270)
+  Source Clock:         clk_12m_BUFGP rising at 83.333ns
+  Destination Clock:    clk_12m_BUFGP rising at 83.333ns
+  Clock Uncertainty:    0.000ns
+
+  Minimum Data Path: dip_sync1_1 to dip_sync2_1
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X14Y1.YQ       Tcko                  0.541   dip_sync1<1>
+                                                       dip_sync1_1
+    SLICE_X12Y3.BX       net (fanout=1)        0.357   dip_sync1<1>
+    SLICE_X12Y3.CLK      Tckdi       (-Th)    -0.138   dip_sync2<1>
+                                                       dip_sync2_1
+    -------------------------------------------------  ---------------------------
+    Total                                      1.036ns (0.679ns logic, 0.357ns route)
+                                                       (65.5% logic, 34.5% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point u_lcd_ctrl/u_init_rom/Mrom_entry_mux0000 (RAMB16_X0Y1.ADDRA7), 1 path
+--------------------------------------------------------------------------------
+Slack (hold path):      1.083ns (requirement - (clock path skew + uncertainty - data path))
+  Source:               u_lcd_ctrl/rom_addr_3 (FF)
+  Destination:          u_lcd_ctrl/u_init_rom/Mrom_entry_mux0000 (RAM)
+  Requirement:          0.000ns
+  Data Path Delay:      1.092ns (Levels of Logic = 0)
+  Clock Path Skew:      0.009ns (0.457 - 0.448)
+  Source Clock:         clk_12m_BUFGP rising at 83.333ns
+  Destination Clock:    clk_12m_BUFGP rising at 83.333ns
+  Clock Uncertainty:    0.000ns
+
+  Minimum Data Path: u_lcd_ctrl/rom_addr_3 to u_lcd_ctrl/u_init_rom/Mrom_entry_mux0000
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X15Y5.YQ       Tcko                  0.464   u_lcd_ctrl/rom_addr<3>
+                                                       u_lcd_ctrl/rom_addr_3
+    RAMB16_X0Y1.ADDRA7   net (fanout=4)        0.628   u_lcd_ctrl/rom_addr<3>
+    RAMB16_X0Y1.CLKA     Trckc_ADDRA (-Th)     0.000   u_lcd_ctrl/u_init_rom/Mrom_entry_mux0000
+                                                       u_lcd_ctrl/u_init_rom/Mrom_entry_mux0000
+    -------------------------------------------------  ---------------------------
+    Total                                      1.092ns (0.464ns logic, 0.628ns route)
+                                                       (42.5% logic, 57.5% route)
+
+--------------------------------------------------------------------------------
+
+Component Switching Limit Checks: TS_clk_12m = PERIOD TIMEGRP "clk_12m" 12 MHz HIGH 50%;
+--------------------------------------------------------------------------------
+Slack: 80.157ns (period - min period limit)
+  Period: 83.333ns
+  Min period limit: 3.176ns (314.861MHz) (Trper_CLKA)
+  Physical resource: u_lcd_ctrl/u_init_rom/Mrom_entry_mux0000/CLKA
+  Logical resource: u_lcd_ctrl/u_init_rom/Mrom_entry_mux0000/CLKA
+  Location pin: RAMB16_X0Y1.CLKA
+  Clock network: clk_12m_BUFGP
+--------------------------------------------------------------------------------
+Slack: 81.319ns (period - (min low pulse limit / (low pulse / period)))
+  Period: 83.333ns
+  Low pulse: 41.666ns
+  Low pulse limit: 1.007ns (Twpl)
+  Physical resource: btn_sync<1>/CLK
+  Logical resource: Mshreg_btn_sync_1/SRL16E/WS
+  Location pin: SLICE_X20Y10.CLK
+  Clock network: clk_12m_BUFGP
+--------------------------------------------------------------------------------
+Slack: 81.319ns (period - (min high pulse limit / (high pulse / period)))
+  Period: 83.333ns
+  High pulse: 41.666ns
+  High pulse limit: 1.007ns (Twph)
+  Physical resource: btn_sync<1>/CLK
+  Logical resource: Mshreg_btn_sync_1/SRL16E/WS
+  Location pin: SLICE_X20Y10.CLK
+  Clock network: clk_12m_BUFGP
+--------------------------------------------------------------------------------
+
+
+All constraints were met.
+
+
+Data Sheet report:
+-----------------
+All values displayed in nanoseconds (ns)
+
+Clock to Setup on destination clock clk_12m
+---------------+---------+---------+---------+---------+
+               | Src:Rise| Src:Fall| Src:Rise| Src:Fall|
+Source Clock   |Dest:Rise|Dest:Rise|Dest:Fall|Dest:Fall|
+---------------+---------+---------+---------+---------+
+clk_12m        |   11.565|         |         |         |
+---------------+---------+---------+---------+---------+
+
+
+Timing summary:
+---------------
+
+Timing errors: 0  Score: 0  (Setup/Max: 0, Hold: 0)
+
+Constraints cover 7823 paths, 0 nets, and 1501 connections
+
+Design statistics:
+   Minimum period:  11.565ns{1}   (Maximum frequency:  86.468MHz)
+
+
+------------------------------------Footnotes-----------------------------------
+1)  The minimum period statistic assumes all single cycle delays.
+
+Analysis completed Wed Dec 16 21:59:41 2026 
+--------------------------------------------------------------------------------
+
+Trace Settings:
+-------------------------
+Trace Settings 
+
+Peak Memory Usage: 4550 MB
+
+
+

@@ -1,0 +1,7 @@
+INFILE=C:\Users\Ruben Ponce\OneDrive\Documents\fpgalcdparallel\build\lcd_ili9341\elbert_v2_lcd_top.ncd
+OUTFILE=C:\Users\Ruben Ponce\OneDrive\Documents\fpgalcdparallel\build\lcd_ili9341\elbert_v2_lcd_top.bit
+FAMILY=Spartan3A and Spartan3AN
+PART=xc3s50a-4tq144
+WORKINGDIR=C:\Users\Ruben Ponce\OneDrive\Documents\fpgalcdparallel\build\lcd_ili9341
+LICENSE=WebPack
+USER_INFO=214404475_0_0_439

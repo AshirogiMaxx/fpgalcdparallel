@@ -1,0 +1,5 @@
+MO ili9341_init_rom NULL rtl/ili9341_init_rom.v vlg17/ili9341__init__rom.bin 1797549327
+MO elbert_v2_lcd_top NULL rtl/elbert_v2_lcd_top.v vlg2D/elbert__v2__lcd__top.bin 1797549327
+MO pattern_gen NULL rtl/pattern_gen.v vlg1B/pattern__gen.bin 1797549327
+MO ili9341_controller NULL rtl/ili9341_controller.v vlg1A/ili9341__controller.bin 1797549327
+MO ili9341_bus NULL rtl/ili9341_bus.v vlg6C/ili9341__bus.bin 1797549327

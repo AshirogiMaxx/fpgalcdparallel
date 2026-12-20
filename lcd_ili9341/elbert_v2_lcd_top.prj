@@ -1,0 +1,5 @@
+verilog work "rtl/pattern_gen.v"
+verilog work "rtl/ili9341_init_rom.v"
+verilog work "rtl/ili9341_bus.v"
+verilog work "rtl/ili9341_controller.v"
+verilog work "rtl/elbert_v2_lcd_top.v"
